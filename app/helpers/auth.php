@@ -35,6 +35,7 @@ function setLogin($userData = []) {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
+    session_regenerate_id(true);
     $_SESSION['admin_logged_in'] = true;
     $_SESSION['admin_data'] = $userData;
 }

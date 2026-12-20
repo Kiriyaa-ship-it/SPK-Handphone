@@ -90,6 +90,10 @@ $$V_i = \sum_{j=1}^{n} (w_j \times r_{ij})$$
 
 Alternatif dengan nilai $V_i$ terbesar merupakan hasil rekomendasi terbaik.
 
+#### 6.3 Validasi Bobot & Aturan Tie-Breaker
+* **Validasi Total Bobot:** Sebelum perhitungan dijalankan, sistem (`SawService`) memvalidasi bahwa total bobot profil memenuhi $\left|\sum w_j - 1.00\right| \le 0.001$. Jika tidak valid, sistem mengembalikan pesan error informatif.
+* **Aturan Tie-Breaker:** Apabila dua alternatif memiliki skor akhir $V_i$ yang sama (selisih $< 10^{-9}$), sistem mengurutkan alternatif dengan **harga lebih murah** (`C1` lebih kecil) pada peringkat lebih tinggi.
+
 ---
 
 ### 7. Contoh Perhitungan Sederhana

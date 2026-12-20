@@ -17,6 +17,12 @@ define('DB_CHARSET', 'utf8mb4');
  * @return PDO|null Mengembalikan objek PDO jika berhasil, null jika gagal
  */
 function getDbConnection() {
+    static $pdo = null;
+
+    if ($pdo !== null) {
+        return $pdo;
+    }
+
     try {
         // DSN (Data Source Name) untuk MySQL
         $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
@@ -33,14 +39,8 @@ function getDbConnection() {
         
         return $pdo;
     } catch (PDOException $e) {
-        // Tangkap error koneksi
-        echo "Error Koneksi Database: " . $e->getMessage();
+        // Catat error koneksi ke server log, jangan tampilkan ke user
+        error_log("Error Koneksi Database: " . $e->getMessage());
         return null;
     }
 }
-
-/**
- * Inisialisasi koneksi database global
- * Digunakan untuk akses database di seluruh aplikasi
- */
-$db = getDbConnection();

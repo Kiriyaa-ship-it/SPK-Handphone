@@ -4,6 +4,28 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
+## [1.0.1] - 20 Desember 2026
+
+### Fixed & Improved
+- **Tampilan Hasil Rekomendasi (`views/recommendation/result.php`):** Mengaktifkan kembali tabel catatan bobot kriteria (menghapus komentar HTML yang sebelumnya mengurung `<?php endif; ?>` dan `</div>`), serta menambahkan bagian *collapsible* (`<details>/<summary>`) untuk transparansi perhitungan SAW (Matriks Keputusan X, Matriks Ternormalisasi R, dan Skor Terbobot $w_j \times r_{ij}$).
+- **Koneksi Database & Error Logging:** Mengubah `getDbConnection()` menjadi singleton (`static $pdo`) dan menghapus panggilan global `$db = getDbConnection();` di `app/config/database.php`; mengganti `echo $e->getMessage()` dengan `error_log(...)` di `database.php`, `Handphone.php`, `Criteria.php`, dan `Profile.php`.
+- **Pembersihan Dead Code:** Menghapus method mati `validateCSRF()` di `app/controllers/BaseController.php`.
+- **Keamanan Routing & Autentikasi:**
+  - `public/index.php`: mengontrol `display_errors` berbasis environment `APP_ENV` (default `production` aman); mewajibkan `POST` + CSRF pada `/admin/logout` (GET mengembalikan HTTP 405); menghapus route test publik.
+  - `views/admin/partials/navbar.php` & `public/css/admin.css`: tombol Logout diubah menjadi form `POST` dengan `csrfField()`.
+  - `app/helpers/auth.php`: menambahkan `session_regenerate_id(true)` pada `setLogin()` untuk mencegah session fixation.
+  - Memindahkan `test_db.php`, `test_models.php`, `test_saw_service.php`, dan `test_password.php` dari `public/` ke `tests/` serta memperbarui path `require_once`.
+- **Validasi Input & Sanitasi Output:**
+  - `app/helpers/functions.php`: menghapus `htmlspecialchars()` dari `sanitize()` agar tidak terjadi double-encoding saat disimpan ke database.
+  - `app/controllers/AdminController.php`: cast `(int)` dan validasi ketat rentang 1–5 untuk chipset/kamera serta > 0 untuk harga/RAM/storage; `mkdir` diubah dari `0777` ke `0755`; `deleteImage()` memakai `basename()`; pesan error validasi dikirim sebagai array agar dapat di-escape per baris.
+  - Menambahkan `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` untuk nama admin dan flash message di semua view admin.
+- **Layanan SAW (`app/services/SawService.php`):** Menambahkan validasi total bobot profil = 1.00 (`abs($totalWeight - 1.0) > 0.001`), menambahkan tie-breaker harga termurah jika skor akhir sama (selisih `< 1e-9`), dan menghapus daftar kode kriteria hardcoded pada penjumlahan skor terbobot.
+- **Database & Seed:** Memperbarui hash bcrypt `admin123` pada `database/migrations/002_create_admins_table.sql` dan menyinkronkan password admin pada database lokal `spk_handphone` (sebelumnya plaintext sehingga gagal `password_verify`).
+- **Perapian File:** Memperbaiki format JSON pada `handphones_data.json`.
+- **Dokumentasi:** Menyelaraskan `README.md`, `docs/STRUKTUR_PROJECT.md`, `docs/PANDUAN_PENGGUNA.md`, `docs/FINALISASI_REPORT.md`, `docs/SAW_METHODOLOGY.md`, `docs/DATABASE_DESIGN.md`, dan konsistensi tahun pada `docs/CHANGELOG.md` (menyeragamkan rujukan `2024` yang tidak konsisten menjadi `2026`).
+
+---
+
 ## [1.0.0] - 10 November 2026
 
 ### ✅ Status Akhir
@@ -45,7 +67,7 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
-## Fase 4A - Core Finalisasi (1 November 2024)
+## Fase 4A - Core Finalisasi (1 November 2026)
 
 ### Added
 - Upload gambar handphone dengan validasi lengkap
@@ -58,7 +80,7 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 - Favicon website (favicon.svg)
 - README.md lengkap (163 lines)
 - PANDUAN_PENGGUNA.md (300+ lines)
-- public/test_password.php
+- tests/test_password.php
 
 ### Modified
 - AdminController.php: handleImageUpload(), deleteImage()
@@ -75,7 +97,7 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
-## Redesign UI - Blue Enhanced v2.0 (1 November 2024)
+## Redesign UI - Blue Enhanced v2.0 (1 November 2026)
 
 ### Changed
 - Dominasi warna: Blue 55% / Red 45% (dari 40/60)
@@ -100,7 +122,7 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
-## Fase 3 - Admin Panel (1 November 2024)
+## Fase 3 - Admin Panel (1 November 2026)
 
 ### Added
 - database/migrations/002_create_admins_table.sql
@@ -196,10 +218,10 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 ## Testing & Documentation
 
 ### Test Files
-- public/test_db.php - Koneksi database
-- public/test_models.php - CRUD models
-- public/test_password.php - Bcrypt verification
-- public/test_saw_service.php - SAW calculation (9 scenarios)
+- tests/test_db.php - Koneksi database
+- tests/test_models.php - CRUD models
+- tests/test_password.php - Bcrypt verification
+- tests/test_saw_service.php - SAW calculation (9 scenarios)
 - tests/test_saw_cli.php - CLI version
 
 ### Documentation Files
@@ -296,7 +318,7 @@ SPK-Handphone/
 │   ├── images/handphones/ (19 uploaded)
 │   ├── css/ (style.css, admin.css + backups)
 │   └── js/ (script.js)
-├── tests/ (test_saw_cli.php)
+├── tests/ (5 test files: test_db, test_models, test_password, test_saw_cli, test_saw_service)
 ├── views/ (11 files PHP)
 │   ├── admin/ (6 files)
 │   ├── layout/ (3 files)
@@ -331,8 +353,9 @@ SPK-Handphone/
 - **Minggu 5-8:** Development core & desain visual
 - **Minggu 9-12:** Implementasi SAW & integrasi frontend
 - **Minggu 13-16:** Testing, evaluasi, dokumentasi
-- **1 November 2024:** Finalisasi fitur
+- **1 November 2026:** Finalisasi fitur
 - **10 November 2026:** Production ready - tested
+- **20 Desember 2026:** Audit keamanan, perbaikan bug result view, sinkronisasi DB & dokumentasi (v1.0.1)
 
 ---
 
@@ -344,5 +367,5 @@ Tidak untuk distribusi komersial.
 ---
 
 **Status:** Production Ready (95%)  
-**Last Updated:** 10 November 2026  
-**Version:** 1.0.0
+**Last Updated:** 20 Desember 2026  
+**Version:** 1.0.1

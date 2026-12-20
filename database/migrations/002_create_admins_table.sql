@@ -15,7 +15,7 @@ CREATE TABLE admins (
 -- Default admin: username=admin, password=admin123
 -- Password hash: password_hash('admin123', PASSWORD_BCRYPT)
 INSERT INTO admins (username, password, nama_lengkap) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator');
+('admin', '$2y$12$CB6lIwFJ/0HX14NXoH4mHufwnSjW1BBB9PA8lbbmDjrOgZKbqfh6.', 'Administrator');
 
 -- =====================================================
 -- End of Migration 002

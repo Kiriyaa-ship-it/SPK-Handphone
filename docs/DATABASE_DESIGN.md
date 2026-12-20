@@ -170,4 +170,4 @@ erDiagram
 
 1. **Penyimpanan Riwayat Pencarian (*History*):** Saat ini diputuskan untuk **tidak** membuat tabel riwayat pencarian atau log rekomendasi pengguna guna menjaga kesederhanaan proyek tahap awal (sesuai prinsip *keep it simple*). Fitur riwayat dapat dipertimbangkan kembali pada pengembangan lanjutan jika diperlukan.
 
-2. **Validasi Jumlah Bobot:** Penjumlahan bobot per profil (yang harus = 1.00) perlu divalidasi di sisi aplikasi saat data dikelola di admin panel.
+2. **Validasi Jumlah Bobot:** ✅ **Sudah diimplementasikan** di sisi perhitungan aplikasi (`app/services/SawService.php`) dengan pengecekan `abs($totalWeight - 1.0) > 0.001`. Jika total bobot suatu profil tidak sama dengan `1.00`, sistem mengembalikan pesan error informatif.

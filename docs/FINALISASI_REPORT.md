@@ -89,7 +89,8 @@ Website Sistem Pendukung Keputusan Pemilihan Handphone telah selesai difinalisas
 - Gambar HP (atau placeholder jika tidak ada)
 - Spesifikasi lengkap (chipset, RAM, storage, kamera)
 - Skor SAW dengan progress bar
-- Tabel bobot kriteria untuk transparansi
+- Tabel bobot kriteria aktif (tidak lagi di-comment)
+- Bagian *collapsible* transparansi perhitungan SAW (matriks keputusan X, matriks ternormalisasi R, dan skor terbobot $w_j \times r_{ij}$)
 - Button "Cari Ulang"
 - Responsive mobile (gambar 150px)
 
@@ -102,7 +103,7 @@ Website Sistem Pendukung Keputusan Pemilihan Handphone telah selesai difinalisas
 - Password bcrypt hashing
 - Session management
 - Proteksi requireLogin() semua halaman admin
-- Logout dengan session destroy
+- Logout menggunakan method `POST` + validasi CSRF token dan `session_destroy()`
 - Flash messages sukses/error
 
 **Kredensial Default:**
@@ -265,9 +266,9 @@ Website Sistem Pendukung Keputusan Pemilihan Handphone telah selesai difinalisas
 - `002_create_admins_table.sql` ✅
 
 **Seed Files:**
-- `001_seed_criterias.sql` ✅
-- `002_seed_profiles.sql` ✅
-- `003_seed_handphones.sql` ✅
+- `001_initial_data.sql` ✅
+- `002_test_handphones.sql` ✅
+- `003_add_10_phones.sql` ✅
 
 ---
 

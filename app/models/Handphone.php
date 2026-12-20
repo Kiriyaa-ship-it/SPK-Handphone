@@ -26,7 +26,7 @@ class Handphone {
             $stmt = $this->db->query($query);
             return $stmt->fetchAll();
         } catch (PDOException $e) {
-            echo "Error getAll(): " . $e->getMessage();
+            error_log("Error Handphone::getAll(): " . $e->getMessage());
             return [];
         }
     }
@@ -46,7 +46,7 @@ class Handphone {
             
             return $stmt->fetch();
         } catch (PDOException $e) {
-            echo "Error getById(): " . $e->getMessage();
+            error_log("Error Handphone::getById(): " . $e->getMessage());
             return null;
         }
     }

@@ -5,12 +5,13 @@
  */
 
 // Include konfigurasi database dan models
-require_once '../app/config/database.php';
-require_once '../app/models/Handphone.php';
-require_once '../app/models/Criteria.php';
-require_once '../app/models/Profile.php';
+require_once __DIR__ . '/../app/config/database.php';
+require_once __DIR__ . '/../app/models/Handphone.php';
+require_once __DIR__ . '/../app/models/Criteria.php';
+require_once __DIR__ . '/../app/models/Profile.php';
 
-// Inisialisasi models
+// Inisialisasi koneksi & models
+$db = getDbConnection();
 $handphoneModel = new Handphone($db);
 $criteriaModel = new Criteria($db);
 $profileModel = new Profile($db);

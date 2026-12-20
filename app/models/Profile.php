@@ -71,7 +71,7 @@ class Profile {
             // Kembalikan sebagai array dengan index numerik
             return array_values($profiles);
         } catch (PDOException $e) {
-            echo "Error getAllWithWeights(): " . $e->getMessage();
+            error_log("Error Profile::getAllWithWeights(): " . $e->getMessage());
             return [];
         }
     }
@@ -87,7 +87,7 @@ class Profile {
             $stmt = $this->db->query($query);
             return $stmt->fetchAll();
         } catch (PDOException $e) {
-            echo "Error getAll(): " . $e->getMessage();
+            error_log("Error Profile::getAll(): " . $e->getMessage());
             return [];
         }
     }

@@ -4,9 +4,16 @@
  * Simple Router untuk menangani request
  */
 
-// Error reporting untuk development
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+// Error reporting berbasis environment (default: production / aman)
+$appEnv = getenv('APP_ENV') ?: 'production';
+if ($appEnv === 'development') {
+    error_reporting(E_ALL);
+    ini_set('display_errors', '1');
+} else {
+    error_reporting(E_ALL);
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+}
 
 // Load helpers
 require_once __DIR__ . '/../app/helpers/functions.php';
@@ -55,21 +62,6 @@ switch ($route) {
         break;
 
     // ========================================
-    // TEST PAGES (existing)
-    // ========================================
-    case '/test_db.php':
-        require_once __DIR__ . '/test_db.php';
-        break;
-    
-    case '/test_models.php':
-        require_once __DIR__ . '/test_models.php';
-        break;
-    
-    case '/test_saw_service.php':
-        require_once __DIR__ . '/test_saw_service.php';
-        break;
-    
-    // ========================================
     // ADMIN ROUTES (FASE 3)
     // ========================================
     case '/admin':
@@ -88,6 +80,17 @@ switch ($route) {
         break;
     
     case '/admin/logout':
+        if ($requestMethod !== 'POST') {
+            http_response_code(405);
+            header('Allow: POST');
+            echo '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>405 - Method Not Allowed</title></head>';
+            echo '<body style="font-family: sans-serif; text-align: center; padding: 50px;">';
+            echo '<h1 style="color: #ef4444;">405 - Metode Tidak Diizinkan</h1>';
+            echo '<p>Logout hanya dapat dilakukan melalui permintaan POST yang valid.</p>';
+            echo '<p><a href="' . htmlspecialchars(url('admin/dashboard'), ENT_QUOTES, 'UTF-8') . '">Kembali ke Dashboard</a></p>';
+            echo '</body></html>';
+            break;
+        }
         require_once __DIR__ . '/../app/controllers/BaseController.php';
         require_once __DIR__ . '/../app/controllers/AdminController.php';
         $controller = new AdminController();

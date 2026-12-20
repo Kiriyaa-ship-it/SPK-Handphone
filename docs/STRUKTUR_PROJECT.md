@@ -1,7 +1,7 @@
 # STRUKTUR PROJECT SPK-HANDPHONE
 
 **Lokasi Project:** `C:\xampp\htdocs\SPK-Handphone`  
-**Tanggal Update:** 10 November 2026  
+**Tanggal Update:** 20 Desember 2026  
 **Status:** ✅ STRUKTUR SUDAH DIRAPIKAN & VERIFIED
 
 ---
@@ -64,13 +64,14 @@ SPK-Handphone/
 │   │   ├── favicon.svg            # Favicon website
 │   │   └── placeholder.svg        # Placeholder HP tanpa gambar
 │   ├── js/                        # JavaScript files
+│   └── index.php                  # Entry point & router publik
+│
+├── tests/                          # Testing scripts (non-publik)
 │   ├── test_db.php                # Test koneksi database
 │   ├── test_models.php            # Test models (Criteria, Profile, Handphone)
 │   ├── test_password.php          # Test bcrypt password verification
+│   ├── test_saw_cli.php           # Test CLI untuk SawService
 │   └── test_saw_service.php       # Test SawService lengkap dengan UI
-│
-├── tests/                          # Testing scripts
-│   └── test_saw_cli.php           # Test CLI untuk SawService
 │
 ├── views/                          # View templates (frontend)
 │
@@ -111,10 +112,11 @@ C:\xampp\htdocs\SPK-Handphone\
 
 ### URL Akses via Browser:
 ```
-http://localhost/SPK-Handphone/public/test_saw_service.php
-http://localhost/SPK-Handphone/public/test_models.php
-http://localhost/SPK-Handphone/public/test_db.php
+http://localhost/SPK-Handphone/public/
+http://localhost/SPK-Handphone/public/rekomendasi
+http://localhost/SPK-Handphone/public/admin/login
 ```
+*(Skrip pengujian telah dipindahkan ke folder `tests/` agar tidak dapat diakses publik via browser.)*
 
 ### Jika Project di E:\ProjectSPK:
 **Opsi 1: Symbolic Link**
@@ -194,14 +196,15 @@ Akses: `http://spk.local/test_saw_service.php`
   - Realme C55
 
 ### Testing
-- `public/test_saw_service.php` - UI lengkap dengan:
+- `tests/test_saw_service.php` - UI pengujian SAW lengkap (dipindah dari `public/` demi keamanan):
   - Test 1: Verifikasi data HP
   - Test 2: Verifikasi profil & bobot
   - Test 3: Perhitungan SAW (9 skenario)
   - Test 4: Edge cases
   - Validasi perhitungan manual
 
-- `tests/test_saw_cli.php` - Versi CLI dengan colored output
+- `tests/test_saw_cli.php` - Versi CLI dengan colored output (`php tests/test_saw_cli.php`)
+- `tests/test_db.php`, `tests/test_models.php`, `tests/test_password.php` - Skrip pengujian pendukung (non-publik)
 
 ---
 
@@ -213,25 +216,20 @@ Akses: `http://spk.local/test_saw_service.php`
 mysql -u root -p
 CREATE DATABASE spk_handphone;
 USE spk_handphone;
-SOURCE E:/ProjectSPK/SPK-Handphone/database/migrations/001_create_tables.sql;
-SOURCE E:/ProjectSPK/SPK-Handphone/database/seeds/001_seed_profiles.sql;
-SOURCE E:/ProjectSPK/SPK-Handphone/database/seeds/002_test_handphones.sql;
+SOURCE C:/xampp/htdocs/SPK-Handphone/database/migrations/001_create_tables.sql;
+SOURCE C:/xampp/htdocs/SPK-Handphone/database/migrations/002_create_admins_table.sql;
+SOURCE C:/xampp/htdocs/SPK-Handphone/database/seeds/001_initial_data.sql;
+SOURCE C:/xampp/htdocs/SPK-Handphone/database/seeds/002_test_handphones.sql;
+SOURCE C:/xampp/htdocs/SPK-Handphone/database/seeds/003_add_10_phones.sql;
 ```
 
-### 2. Verifikasi Koneksi
+### 2. Verifikasi & Pengujian (Non-Publik)
+File pengujian kini berada di folder `tests/` agar tidak dapat diakses langsung melalui web root publik:
+```bash
+php tests/test_saw_cli.php
+php tests/test_password.php
 ```
-http://localhost/SPK-Handphone/public/test_db.php
-```
-
-### 3. Test Models
-```
-http://localhost/SPK-Handphone/public/test_models.php
-```
-
-### 4. Test SawService
-```
-http://localhost/SPK-Handphone/public/test_saw_service.php
-```
+Untuk menjalankan skrip uji berbasis HTML (`tests/test_db.php`, `tests/test_models.php`, `tests/test_saw_service.php`), jalankan hanya secara lokal via CLI atau server sementara di luar web root produksi.
 
 ---
 
@@ -248,8 +246,7 @@ http://localhost/SPK-Handphone/public/test_saw_service.php
 - [x] public/css/style.css, admin.css (Dark Gaming Blue Enhanced)
 - [x] public/images/favicon.svg, placeholder.svg
 - [x] public/images/handphones/ (19 gambar HP uploaded)
-- [x] public/test_db.php, test_models.php, test_password.php, test_saw_service.php
-- [x] tests/test_saw_cli.php
+- [x] tests/test_db.php, test_models.php, test_password.php, test_saw_service.php, test_saw_cli.php
 - [x] views/ (11 file view lengkap)
 - [x] docs/ (14 file dokumentasi)
 - [x] .gitignore

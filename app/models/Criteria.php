@@ -26,7 +26,7 @@ class Criteria {
             $stmt = $this->db->query($query);
             return $stmt->fetchAll();
         } catch (PDOException $e) {
-            echo "Error getAll(): " . $e->getMessage();
+            error_log("Error Criteria::getAll(): " . $e->getMessage());
             return [];
         }
     }

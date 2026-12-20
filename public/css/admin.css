@@ -45,6 +45,17 @@ body {
     box-shadow: 0 0 10px #00d4ff, 0 0 20px rgba(0,212,255,0.5);
 }
 .logout-link { color: #ef4444 !important; }
+.logout-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
 .logout-link:hover {
     color: #ff0040 !important;
     border-color: rgba(255,0,64,0.5) !important;

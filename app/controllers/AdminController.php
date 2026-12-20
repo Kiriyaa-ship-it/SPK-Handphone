@@ -63,6 +63,10 @@ class AdminController extends BaseController {
      * Logout
      */
     public function logout() {
+        if (!isPost() || !validateCSRFToken(post('csrf_token'))) {
+            setFlash('error', 'Permintaan logout tidak valid');
+            redirect('admin/dashboard');
+        }
         logout();
         setFlash('success', 'Logout berhasil');
         redirect('admin/login');
@@ -114,17 +118,17 @@ class AdminController extends BaseController {
                 'nama' => post('nama'),
                 'merk' => post('merk'),
                 'harga' => post('harga'),
-                'chipset_skala' => post('chipset_skala'),
-                'ram_gb' => post('ram_gb'),
-                'storage_gb' => post('storage_gb'),
-                'kamera_skala' => post('kamera_skala'),
+                'chipset_skala' => (int) post('chipset_skala'),
+                'ram_gb' => (int) post('ram_gb'),
+                'storage_gb' => (int) post('storage_gb'),
+                'kamera_skala' => (int) post('kamera_skala'),
                 'deskripsi' => post('deskripsi')
             ];
             
             // Validasi
             $errors = $this->validateHandphoneData($data);
             if (!empty($errors)) {
-                setFlash('error', implode('<br>', $errors));
+                setFlash('error', $errors);
                 redirect('admin/handphones/create');
             }
             
@@ -189,17 +193,17 @@ class AdminController extends BaseController {
                 'nama' => post('nama'),
                 'merk' => post('merk'),
                 'harga' => post('harga'),
-                'chipset_skala' => post('chipset_skala'),
-                'ram_gb' => post('ram_gb'),
-                'storage_gb' => post('storage_gb'),
-                'kamera_skala' => post('kamera_skala'),
+                'chipset_skala' => (int) post('chipset_skala'),
+                'ram_gb' => (int) post('ram_gb'),
+                'storage_gb' => (int) post('storage_gb'),
+                'kamera_skala' => (int) post('kamera_skala'),
                 'deskripsi' => post('deskripsi')
             ];
             
             // Validasi
             $errors = $this->validateHandphoneData($data);
             if (!empty($errors)) {
-                setFlash('error', implode('<br>', $errors));
+                setFlash('error', $errors);
                 redirect('admin/handphones/edit/' . $id);
             }
             
@@ -288,13 +292,18 @@ class AdminController extends BaseController {
     private function validateHandphoneData($data) {
         $errors = [];
         
+        $chipsetSkala = (int) $data['chipset_skala'];
+        $ramGb = (int) $data['ram_gb'];
+        $storageGb = (int) $data['storage_gb'];
+        $kameraSkala = (int) $data['kamera_skala'];
+
         if (empty($data['nama'])) $errors[] = 'Nama handphone harus diisi';
         if (empty($data['merk'])) $errors[] = 'Merk harus diisi';
         if (!isNumeric($data['harga'])) $errors[] = 'Harga harus berupa angka positif';
-        if (!in_array($data['chipset_skala'], [1,2,3,4,5])) $errors[] = 'Chipset skala harus 1-5';
-        if (!isNumeric($data['ram_gb'])) $errors[] = 'RAM harus berupa angka positif';
-        if (!isNumeric($data['storage_gb'])) $errors[] = 'Storage harus berupa angka positif';
-        if (!in_array($data['kamera_skala'], [1,2,3,4,5])) $errors[] = 'Kamera skala harus 1-5';
+        if (!in_array($chipsetSkala, [1, 2, 3, 4, 5], true)) $errors[] = 'Chipset skala harus 1-5';
+        if ($ramGb <= 0) $errors[] = 'RAM harus berupa angka positif';
+        if ($storageGb <= 0) $errors[] = 'Storage harus berupa angka positif';
+        if (!in_array($kameraSkala, [1, 2, 3, 4, 5], true)) $errors[] = 'Kamera skala harus 1-5';
         
         return $errors;
     }
@@ -306,7 +315,7 @@ class AdminController extends BaseController {
     private function handleImageUpload($file) {
         $uploadDir = __DIR__ . '/../../public/images/handphones/';
         if (!is_dir($uploadDir)) {
-            mkdir($uploadDir, 0777, true);
+            mkdir($uploadDir, 0755, true);
         }
         
         // Validasi error upload
@@ -365,7 +374,8 @@ class AdminController extends BaseController {
     private function deleteImage($filename) {
         if (empty($filename)) return;
         
-        $filePath = __DIR__ . '/../../public/images/handphones/' . $filename;
+        $safeFilename = basename($filename);
+        $filePath = __DIR__ . '/../../public/images/handphones/' . $safeFilename;
         if (file_exists($filePath)) {
             @unlink($filePath);
         }

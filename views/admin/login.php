@@ -225,9 +225,15 @@
             $flash = getFlash();
             if ($flash):
             ?>
-            <div class="alert alert-<?= $flash['type'] ?>">
+            <div class="alert alert-<?= htmlspecialchars($flash['type'], ENT_QUOTES, 'UTF-8') ?>">
                 <i class="fas fa-<?= $flash['type'] === 'success' ? 'check-circle' : 'exclamation-circle' ?>"></i>
-                <span><?= $flash['message'] ?></span>
+                <span>
+                    <?php if (is_array($flash['message'])): ?>
+                        <?= implode('<br>', array_map(fn($msg) => htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'), $flash['message'])) ?>
+                    <?php else: ?>
+                        <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8') ?>
+                    <?php endif; ?>
+                </span>
             </div>
             <?php endif; ?>
             

@@ -63,15 +63,4 @@ class BaseController {
         echo json_encode($data);
         exit;
     }
-    
-    /**
-     * Validasi CSRF token (untuk future implementation)
-     * 
-     * @return bool
-     */
-    protected function validateCSRF() {
-        // Untuk saat ini return true
-        // Implementasi CSRF bisa ditambahkan di FASE 4
-        return true;
-    }
 }

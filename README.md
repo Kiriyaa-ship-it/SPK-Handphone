@@ -55,9 +55,9 @@ Pilih database spk_handphone, lalu import file:
 
 **C. Import Data Seed (Opsional)**
 
-- database/seeds/001_seed_criterias.sql
-- database/seeds/002_seed_profiles.sql
-- database/seeds/003_seed_handphones.sql
+- database/seeds/001_initial_data.sql
+- database/seeds/002_test_handphones.sql
+- database/seeds/003_add_10_phones.sql
 
 ### 3. Konfigurasi
 
@@ -81,7 +81,7 @@ define('DB_PASS', '');
 
 - **URL:** http://localhost/SPK-Handphone/public/admin/login
 - **Username:** admin
-- **Password:** admin123
+- **Password:** admin123 *(hash bcrypt di `database/migrations/002_create_admins_table.sql` dan DB lokal telah diverifikasi cocok dengan `password_verify()`)*
 
 **PENTING:** Ganti password default setelah login pertama!
 
@@ -126,6 +126,12 @@ SPK-Handphone/
 │   ├── css/            # Stylesheets
 │   ├── images/         # Assets & uploads
 │   └── index.php       # Entry point
+├── tests/               # Skrip pengujian (CLI & non-publik)
+│   ├── test_db.php
+│   ├── test_models.php
+│   ├── test_password.php
+│   ├── test_saw_cli.php
+│   └── test_saw_service.php
 └── views/               # View templates (MVC)
 ```
 

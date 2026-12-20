@@ -39,30 +39,30 @@ Pilih salah satu profil sesuai kebutuhan Anda:
 - Cocok untuk: Main game berat, multitasking
 - Bobot kriteria:
   - Harga: 15%
-  - Chipset: 35%
-  - RAM: 30%
+  - Chipset: 40%
+  - RAM: 20%
   - Storage: 10%
-  - Kamera: 10%
+  - Kamera: 15%
 
 **2. Fotografi**
 - Prioritas: Kualitas kamera tinggi
 - Cocok untuk: Fotografi, videografi, konten creator
 - Bobot kriteria:
   - Harga: 15%
-  - Chipset: 10%
-  - RAM: 15%
-  - Storage: 20%
-  - Kamera: 40%
+  - Chipset: 15%
+  - RAM: 10%
+  - Storage: 15%
+  - Kamera: 45%
 
 **3. Penggunaan Harian**
 - Prioritas: Seimbang untuk semua kebutuhan
 - Cocok untuk: Penggunaan umum, sosmed, browsing
 - Bobot kriteria:
-  - Harga: 25%
-  - Chipset: 20%
+  - Harga: 30%
+  - Chipset: 15%
   - RAM: 20%
-  - Storage: 20%
-  - Kamera: 15%
+  - Storage: 15%
+  - Kamera: 20%
 
 #### Langkah 4: Hitung Rekomendasi
 
@@ -84,6 +84,7 @@ Hasil rekomendasi akan menampilkan **Top 5 Handphone Terbaik** dengan informasi:
   - Storage (dalam GB)
   - Kamera (skala 1-5)
 - **Skor Akhir SAW:** Nilai hasil perhitungan (0-1, semakin tinggi semakin baik)
+- **Catatan Bobot & Transparansi Perhitungan SAW:** Tabel bobot kriteria aktif serta bagian yang dapat dibuka (*collapsible*) untuk melihat matriks keputusan ($X$), matriks ternormalisasi ($R$), dan skor terbobot ($w_j \times r_{ij}$) tiap alternatif.
 
 **Rekomendasi Terbaik** ditandai dengan badge **"REKOMENDASI TERBAIK"** dan background khusus.
 
@@ -203,7 +204,7 @@ Dashboard menampilkan:
 
 ### Logout
 
-1. Klik **"Logout"** di navbar admin (pojok kanan)
+1. Klik tombol **"Logout"** di navbar admin (pojok kanan; dikirim aman menggunakan form `POST` dengan token CSRF)
 2. Anda akan diarahkan kembali ke halaman login
 3. Session admin akan dihapus dari sistem
 
@@ -294,5 +295,5 @@ Untuk pertanyaan lebih lanjut atau melaporkan bug, silakan hubungi administrator
 
 ---
 
-**Terakhir diperbarui:** 1 November 2024  
-**Versi Aplikasi:** 1.0.0
+**Terakhir diperbarui:** 20 Desember 2026  
+**Versi Aplikasi:** 1.0.1

@@ -125,11 +125,26 @@ class SawService {
         }
         unset($hp); // Break reference
         
-        // 7. Buat mapping bobot kriteria dari profil
+        // 7. Buat mapping bobot kriteria dari profil dan validasi total bobot = 1.00
         // Format: ['C1' => 0.15, 'C2' => 0.40, ...]
         $weights = [];
+        $totalWeight = 0.0;
         foreach ($selectedProfile['weights'] as $weight) {
-            $weights[$weight['criteria_kode']] = $weight['bobot'];
+            $weightValue = (float) $weight['bobot'];
+            $weights[$weight['criteria_kode']] = $weightValue;
+            $totalWeight += $weightValue;
+        }
+        
+        if (empty($weights) || abs($totalWeight - 1.0) > 0.001) {
+            return [
+                'success' => false,
+                'message' => sprintf(
+                    'Total bobot profil "%s" tidak valid (%.2f). Total bobot harus sama dengan 1.00.',
+                    $selectedProfile['nama'],
+                    $totalWeight
+                ),
+                'data' => []
+            ];
         }
         
         // 8. Ekstrak nilai kriteria untuk normalisasi
@@ -205,12 +220,15 @@ class SawService {
             ];
             
             // Hitung nilai preferensi: V_i = sum(w_j * r_ij)
-            $finalScore = 0;
+            $finalScore = 0.0;
             $weightedScores = [];
             
-            foreach (['C1', 'C2', 'C3', 'C4', 'C5'] as $criteriaCode) {
-                $weight = isset($weights[$criteriaCode]) ? $weights[$criteriaCode] : 0;
-                $weightedScore = $weight * $normalized['r_' . $criteriaCode];
+            foreach ($weights as $criteriaCode => $weight) {
+                $normKey = 'r_' . $criteriaCode;
+                if (!array_key_exists($normKey, $normalized)) {
+                    continue;
+                }
+                $weightedScore = $weight * $normalized[$normKey];
                 $weightedScores[$criteriaCode] = $weightedScore;
                 $finalScore += $weightedScore;
             }
@@ -233,7 +251,11 @@ class SawService {
         }
         
         // 12. Urutkan hasil dari nilai tertinggi ke terendah
+        // Tie-breaker: jika skor akhir sama (selisih < 1e-9), harga lebih murah diutamakan
         usort($results, function($a, $b) {
+            if (abs($b['final_score'] - $a['final_score']) < 1e-9) {
+                return $a['handphone_harga'] <=> $b['handphone_harga'];
+            }
             return $b['final_score'] <=> $a['final_score'];
         });
         

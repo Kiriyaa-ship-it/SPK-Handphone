@@ -20,8 +20,12 @@
         $flash = getFlash();
         if ($flash):
         ?>
-        <div class="alert alert-<?= $flash['type'] ?>">
-            <?= $flash['message'] ?>
+        <div class="alert alert-<?= htmlspecialchars($flash['type'], ENT_QUOTES, 'UTF-8') ?>">
+            <?php if (is_array($flash['message'])): ?>
+                <?= implode('<br>', array_map(fn($msg) => htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'), $flash['message'])) ?>
+            <?php else: ?>
+                <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8') ?>
+            <?php endif; ?>
         </div>
         <?php endif; ?>
         
