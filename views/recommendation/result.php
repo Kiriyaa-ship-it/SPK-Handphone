@@ -244,43 +244,124 @@
 </div>
 
 <style>
+.result-header h1 {
+    color: #e5e7eb;
+    text-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+}
+
+.result-header h1 i {
+    color: #00d4ff;
+    filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.6));
+}
+
+.result-header p {
+    color: #94a3b8;
+    margin-top: 0.35rem;
+}
+
+.result-header strong {
+    color: #00d4ff;
+}
+
+.result-header .d-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    background: linear-gradient(135deg, rgba(5, 11, 20, 0.94) 0%, rgba(13, 27, 42, 0.92) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 212, 255, 0.1);
+}
+
+.card:hover {
+    transform: none;
+    border-color: rgba(0, 212, 255, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 212, 255, 0.18);
+}
+
+.card-header {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(30, 64, 175, 0.15) 60%, rgba(220, 20, 60, 0.08) 100%);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.card-title {
+    color: #e5e7eb;
+}
+
+.card-title i {
+    color: #00d4ff;
+    filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.6));
+}
+
+.card-body p {
+    color: #94a3b8;
+}
+
+.card-body strong {
+    color: #e5e7eb;
+}
+
 .hp-card {
     position: relative;
     overflow: hidden;
     margin-bottom: var(--spacing-md);
-    border-left: 5px solid #e5e7eb;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.94) 0%, rgba(5, 11, 20, 0.96) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-left: 5px solid rgba(0, 212, 255, 0.45);
+    transition: all 0.25s ease;
+}
+
+.hp-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 212, 255, 0.6);
+    border-left-color: #00d4ff;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 212, 255, 0.28);
 }
 
 .top-recommendation {
-    border-left: 5px solid var(--primary);
-    background-color: rgba(102, 126, 234, 0.02);
+    border: 1px solid rgba(0, 212, 255, 0.65);
+    border-left: 5px solid #00d4ff;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(13, 27, 42, 0.96) 45%, rgba(5, 11, 20, 0.98) 100%);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.82), 0 0 35px rgba(0, 212, 255, 0.28), inset 0 0 24px rgba(0, 212, 255, 0.06);
 }
 
 .top-badge {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-    color: white;
+    background: linear-gradient(135deg, #00d4ff 0%, #1e40af 65%, #dc143c 100%);
+    color: #ffffff;
     padding: 5px 20px;
     font-size: 0.75rem;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.8px;
     position: absolute;
     top: 0;
     right: 0;
     border-bottom-left-radius: var(--radius-md);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
 }
 
 .hp-card-body {
     display: flex;
     align-items: center;
     gap: var(--spacing-lg);
-    padding: var(--spacing-sm);
+    padding: var(--spacing-md);
 }
 
 .hp-rank {
     font-size: 2.5rem;
     font-weight: 900;
-    color: #e5e7eb;
+    color: rgba(148, 163, 184, 0.45);
     min-width: 80px;
     text-align: center;
+}
+
+.top-recommendation .hp-rank {
+    color: #00d4ff;
+    opacity: 0.95;
+    text-shadow: 0 0 18px rgba(0, 212, 255, 0.7);
 }
 
 .hp-image {
@@ -294,12 +375,9 @@
     height: 100%;
     object-fit: cover;
     border-radius: var(--radius-md);
-    border: 1px solid #e5e7eb;
-}
-
-.top-recommendation .hp-rank {
-    color: var(--primary);
-    opacity: 0.2;
+    background: #050b14;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 
 .hp-info {
@@ -310,20 +388,22 @@
 }
 
 .hp-name {
-    font-size: 1.5rem;
-    margin-bottom: 0;
+    font-size: 1.45rem;
+    color: #e5e7eb;
+    margin-bottom: 0.25rem;
 }
 
 .hp-price {
     font-size: 1.25rem;
-    font-weight: bold;
-    color: var(--secondary);
+    font-weight: 700;
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.35);
 }
 
 .hp-specs {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 5px;
+    gap: 6px;
 }
 
 .spec-item {
@@ -331,99 +411,182 @@
     align-items: center;
     gap: 10px;
     font-size: 0.875rem;
-    color: #4b5563;
+    color: #cbd5e1;
 }
 
 .spec-item i {
     width: 20px;
-    color: var(--primary);
+    color: #00d4ff;
+    filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.5));
 }
 
 .hp-score {
-    min-width: 150px;
+    min-width: 155px;
     text-align: center;
 }
 
 .score-label {
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #94a3b8;
     text-transform: uppercase;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.6px;
 }
 
 .score-value {
     font-size: 2rem;
-    font-weight: bold;
-    color: var(--primary);
+    font-weight: 800;
+    color: #00d4ff;
+    text-shadow: 0 0 16px rgba(0, 212, 255, 0.55);
 }
 
 .score-bar-container {
     height: 8px;
-    background-color: #e5e7eb;
+    background-color: #050b14;
+    border: 1px solid rgba(0, 212, 255, 0.3);
     border-radius: 4px;
-    margin-top: 5px;
+    margin-top: 6px;
     overflow: hidden;
 }
 
 .score-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    background: linear-gradient(90deg, #1e40af, #00d4ff);
     border-radius: 4px;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.65);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e5e7eb;
+    background: rgba(5, 11, 20, 0.65);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.table thead {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.14) 0%, rgba(30, 64, 175, 0.22) 100%);
+}
+
+.table th {
+    padding: 0.65rem 0.85rem;
+    color: #00d4ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 0.6rem 0.85rem;
+    color: #e5e7eb;
+    font-size: 0.875rem;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.14);
+}
+
+.table tbody tr:hover {
+    background: rgba(0, 212, 255, 0.06);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .saw-details {
     margin-top: 1.5rem;
-    border: 1px solid rgba(102, 126, 234, 0.35);
+    background: rgba(5, 11, 20, 0.65);
+    border: 1px solid rgba(0, 212, 255, 0.35);
     border-radius: var(--radius-md);
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.saw-details[open] {
+    border-color: #00d4ff;
+    box-shadow: 0 0 22px rgba(0, 212, 255, 0.18);
 }
 
 .saw-summary {
     cursor: pointer;
     font-weight: 600;
-    color: var(--primary);
+    color: #00d4ff;
     user-select: none;
     list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .saw-summary::-webkit-details-marker {
     display: none;
 }
 
-.saw-summary i {
-    margin-right: 0.5rem;
+.saw-summary:hover {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+.saw-summary::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 0.8rem;
+    transition: transform 0.25s ease;
+}
+
+.saw-details[open] .saw-summary::after {
+    transform: rotate(180deg);
 }
 
 .saw-details-body {
     margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
 }
 
 .saw-ref-note {
     font-size: 0.875rem;
+    color: #94a3b8;
+    background: rgba(13, 27, 42, 0.85);
+    border-left: 3px solid #00d4ff;
+    padding: 0.65rem 0.9rem;
+    border-radius: 4px;
     margin-bottom: 1rem;
 }
 
+.saw-ref-note strong {
+    color: #00d4ff;
+}
+
 .saw-subtitle {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    color: #e5e7eb;
     margin: 0.75rem 0 0.5rem;
 }
 
 .saw-table {
     width: 100%;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     border-collapse: collapse;
 }
 
 .saw-table th,
 .saw-table td {
     padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    border-bottom: 1px solid rgba(0, 212, 255, 0.14);
     text-align: left;
     white-space: nowrap;
 }
 
 .table-responsive {
+    width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 @media (max-width: 768px) {
@@ -441,6 +604,9 @@
         width: 150px;
         height: 150px;
         margin: 0 auto;
+    }
+    .spec-item {
+        justify-content: center;
     }
 }
 </style>

@@ -4,6 +4,20 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
+## [1.0.2] - 20 Desember 2026
+
+### Changed & Added
+- **Seragamkan Tema Dark Cyberpunk:**
+  - `views/recommendation/index.php`: mengubah card form rekomendasi, input anggaran, dan `.profile-card` (state `:hover` & `:checked` dengan glow biru neon `#00d4ff`) ke tema gelap `#050b14`/`#0d1b2a` yang senada dengan `views/home.php`.
+  - `views/recommendation/result.php`: mengubah `.hp-card`, `.top-recommendation`, `.hp-rank`, `.hp-specs`, `.score-bar-container`, tabel bobot kriteria, serta bagian *collapsible* `<details>/<summary>` (Matriks X, R, Skor Terbobot) ke tema dark cyberpunk dengan scroll horizontal responsif di mobile.
+  - `public/css/admin.css`: menyelaraskan navbar admin, `.container`, `.page-header`, `.stat-card`, `.action-card`, `.table-container`/tabel, `.form-card`/input/select/`<option>`/textarea, `.alert-*`, tombol (`.btn-primary`, `.btn-success`, `.btn-danger`, `.logout-btn`), dan tampilan mobile dengan `views/admin/login.php`.
+- **Pemetaan 19 Gambar HP & Thumbnail Admin:**
+  - Mengaitkan 19 file `.jpg` di `public/images/handphones/` ke baris yang sesuai di database lokal `spk_handphone` (ID `4` — `Samsung Galaxy A54 5G` dibiarkan `NULL` dan fallback ke `placeholder.svg`; ID `19` — `Vivo Y28` memakai `hp_6ae73b931b07d_1793538963.jpg`).
+  - Menyinkronkan nilai kolom `gambar` ke `database/seeds/002_test_handphones.sql` dan `database/seeds/003_add_10_phones.sql`.
+  - Menambahkan kolom thumbnail kecil (`.hp-thumb`, fallback `placeholder.svg`) pada tabel `views/admin/handphones/index.php`.
+
+---
+
 ## [1.0.1] - 20 Desember 2026
 
 ### Fixed & Improved
@@ -368,4 +382,4 @@ Tidak untuk distribusi komersial.
 
 **Status:** Production Ready (95%)  
 **Last Updated:** 20 Desember 2026  
-**Version:** 1.0.1
+**Version:** 1.0.2

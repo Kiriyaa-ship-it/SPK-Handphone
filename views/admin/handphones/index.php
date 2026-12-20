@@ -40,6 +40,7 @@
                 <thead>
                     <tr>
                         <th>ID</th>
+                        <th>Gambar</th>
                         <th>Nama</th>
                         <th>Merk</th>
                         <th>Harga</th>
@@ -52,10 +53,18 @@
                 </thead>
                 <tbody>
                     <?php foreach ($handphones as $hp): ?>
+                    <?php
+                    $thumbSrc = !empty($hp['gambar'])
+                        ? asset('images/handphones/' . basename($hp['gambar']))
+                        : asset('images/placeholder.svg');
+                    ?>
                     <tr>
-                        <td><?= $hp['id'] ?></td>
-                        <td><?= htmlspecialchars($hp['nama']) ?></td>
-                        <td><?= htmlspecialchars($hp['merk']) ?></td>
+                        <td><?= (int) $hp['id'] ?></td>
+                        <td>
+                            <img src="<?= htmlspecialchars($thumbSrc, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($hp['nama'], ENT_QUOTES, 'UTF-8') ?>" class="hp-thumb">
+                        </td>
+                        <td><?= htmlspecialchars($hp['nama'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($hp['merk'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= formatRupiah($hp['harga']) ?></td>
                         <td><?= $hp['chipset_skala'] ?>/5</td>
                         <td><?= $hp['ram_gb'] ?> GB</td>
