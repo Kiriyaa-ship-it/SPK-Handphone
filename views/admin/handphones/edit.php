@@ -9,7 +9,16 @@ $currentImg = !empty($handphone['gambar'])
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Handphone - Admin SPK</title>
+        <script>
+    (function () {
+        try {
+            if (localStorage.getItem('phonefit_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    })();
+    </script>
+    <title>Edit Handphone - PhoneFit Admin</title>
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,5 +191,6 @@ $currentImg = !empty($handphone['gambar'])
         });
     })();
     </script>
+    <script src="<?= asset('js/theme.js') ?>?v=<?= @filemtime(__DIR__ . '/../../../public/js/theme.js') ?: time() ?>"></script>
 </body>
 </html>

@@ -13,7 +13,16 @@ $latestList = is_array($latestHandphones ?? null) ? $latestHandphones : [];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - SPK Handphone</title>
+        <script>
+    (function () {
+        try {
+            if (localStorage.getItem('phonefit_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    })();
+    </script>
+    <title>Dashboard - PhoneFit Admin</title>
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,7 +119,7 @@ $latestList = is_array($latestHandphones ?? null) ? $latestHandphones : [];
                     <div class="action-icon"><i class="fas fa-globe"></i></div>
                     <div>
                         <div class="action-title">Lihat Website</div>
-                        <div class="action-desc">Buka halaman publik SPK Handphone</div>
+                        <div class="action-desc">Buka halaman publik PhoneFit</div>
                     </div>
                 </div>
                 <span class="action-link">Kunjungi &nearr;</span>
@@ -170,5 +179,6 @@ $latestList = is_array($latestHandphones ?? null) ? $latestHandphones : [];
             <?php endif; ?>
         </div>
     </div>
+    <script src="<?= asset('js/theme.js') ?>?v=<?= @filemtime(__DIR__ . '/../../public/js/theme.js') ?: time() ?>"></script>
 </body>
 </html>

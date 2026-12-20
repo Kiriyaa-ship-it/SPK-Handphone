@@ -1,5 +1,5 @@
 /* =========================================================
-   SPK Handphone Admin Panel — Clean Tech Minimalist (Light)
+   PhoneFit Admin Panel — Clean Tech Minimalist (Light & Dark Mode)
    ========================================================= */
 
 :root {
@@ -32,7 +32,16 @@
 body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(247, 248, 250, 0.10), rgba(247, 248, 250, 0.10)),
+        url('../images/bg-subtle.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text);
+    min-height: 100vh;
+    transition: background-color 200ms ease, color 200ms ease;
     line-height: 1.5;
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
@@ -845,7 +854,6 @@ tbody tr:hover {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: var(--bg);
 }
 
 .login-wrapper {
@@ -854,8 +862,10 @@ tbody tr:hover {
 }
 
 .login-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 231, 235, 0.85);
     border-radius: var(--radius);
     padding: 36px 32px;
     box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
@@ -1036,4 +1046,250 @@ tbody tr:hover {
     .login-card {
         padding: 28px 22px;
     }
+}
+
+
+/* Theme Toggle Button */
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.login-theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 60;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Dark Mode Tokens & Overrides */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0B1120;
+    --surface: #111827;
+    --border: #1F2937;
+    --border-input: #374151;
+    --text: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --primary: #3B82F6;
+    --primary-hover: #60A5FA;
+    --primary-soft: rgba(59, 130, 246, 0.14);
+    --success: #10B981;
+    --success-soft: rgba(16, 185, 129, 0.12);
+    --danger: #F87171;
+    --danger-soft: rgba(239, 68, 68, 0.12);
+    --warning: #FBBF24;
+    --warning-soft: rgba(245, 158, 11, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+}
+
+[data-theme="dark"] body {
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(11, 17, 32, 0.16), rgba(11, 17, 32, 0.16)),
+        url('../images/bg-subtle-dark.jpg');
+}
+
+[data-theme="dark"] .admin-navbar {
+    background: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .action-card {
+    background: rgba(17, 24, 39, 0.94);
+}
+
+[data-theme="dark"] .table-toolbar,
+[data-theme="dark"] .data-table thead,
+[data-theme="dark"] .data-table th,
+[data-theme="dark"] .table-footer,
+[data-theme="dark"] .upload-dropzone,
+[data-theme="dark"] .current-image-box,
+[data-theme="dark"] .form-actions,
+[data-theme="dark"] .login-footer,
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .form-control {
+    background-color: #161F30;
+    color: var(--text);
+}
+
+[data-theme="dark"] .data-table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.06);
+}
+
+[data-theme="dark"] .thumb,
+[data-theme="dark"] .thumb-placeholder {
+    background-color: #1F2937;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .alert-success {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+}
+
+[data-theme="dark"] .alert-error,
+[data-theme="dark"] .alert-danger {
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #FCA5A5;
+}
+
+[data-theme="dark"] .alert-warning {
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+}
+
+[data-theme="dark"] .alert-info {
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #93C5FD;
+}
+
+[data-theme="dark"] .logout-btn:hover,
+[data-theme="dark"] .btn-icon-danger:hover {
+    border-color: rgba(248, 113, 113, 0.45);
+}
+
+[data-theme="dark"] .btn-icon-edit:hover {
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .brand-badge {
+    color: var(--text);
+}
+
+[data-theme="dark"] .brand-badge {
+    background: #1F2937;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .page-link {
+    background: #111827;
+    border-color: #1F2937;
+    color: var(--text);
+}
+
+[data-theme="dark"] .page-link.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .page-link:hover:not(.disabled):not(.active) {
+    background: #1E293B;
+}
+
+
+/* Exact Table, Card Hover, Badge & Dropzone Dark Mode Fixes */
+[data-theme="dark"] .table-container {
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(55, 65, 81, 0.75);
+}
+
+[data-theme="dark"] thead th {
+    background: #161F30;
+    color: #9CA3AF;
+    border-bottom-color: #1F2937;
+}
+
+[data-theme="dark"] tbody td {
+    border-bottom-color: rgba(31, 41, 55, 0.85);
+    color: #E5E7EB;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+[data-theme="dark"] .action-card:hover {
+    background: rgba(30, 41, 59, 0.92);
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .hp-thumb,
+[data-theme="dark"] .preview-box img {
+    background: #1F2937;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .badge-brand {
+    background: #1F2937;
+    border-color: #374151;
+    color: #E5E7EB;
+}
+
+[data-theme="dark"] .dropzone {
+    background: #161F30;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .dropzone:hover,
+[data-theme="dark"] .dropzone.dragover {
+    background: rgba(59, 130, 246, 0.10);
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .table-toolbar,
+[data-theme="dark"] .table-footer {
+    background: #131C2D;
+    border-color: #1F2937;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+    background: transparent;
+    border-color: rgba(59, 130, 246, 0.50);
+    color: #93C5FD;
+}
+
+[data-theme="dark"] .btn-outline-primary:hover {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: #60A5FA;
+    color: #DBEAFE;
+}
+
+[data-theme="dark"] .btn-outline-danger {
+    background: transparent;
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #FCA5A5;
+}
+
+[data-theme="dark"] .btn-outline-danger:hover {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: #F87171;
+    color: #FEE2E2;
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: #1F2937;
+    border-color: #374151;
+    color: #E5E7EB;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background: #283548;
+    color: #FFFFFF;
 }

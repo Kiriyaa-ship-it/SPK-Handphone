@@ -1,46 +1,88 @@
 <!-- Hero Section -->
 <section class="hero">
+    <div class="hero-content text-center">
+        <div class="hero-small-badge">
+            <i class="fas fa-check-circle"></i>
+            <span><?php echo htmlspecialchars($hero_small ?? 'SELAMAT DATANG DI PHONEFIT', ENT_QUOTES, 'UTF-8'); ?></span>
+        </div>
+        <h1 class="hero-title"><?php echo htmlspecialchars($hero_title ?? 'TEMUKAN SMARTPHONE TERBAIK UNTUKMU.', ENT_QUOTES, 'UTF-8'); ?></h1>
+        <div class="hero-slogan"><?php echo htmlspecialchars($hero_slogan ?? 'Smart Choice. Better Experience.', ENT_QUOTES, 'UTF-8'); ?></div>
+        <p class="hero-desc"><?php echo htmlspecialchars($hero_desc ?? 'Bingung memilih handphone yang sesuai kebutuhan dan budget? Temukan rekomendasi smartphone terbaik berdasarkan kebutuhan gaming, fotografi, maupun penggunaan harian menggunakan metode SAW.', ENT_QUOTES, 'UTF-8'); ?></p>
+        <div class="hero-actions">
+            <a href="<?php echo url('rekomendasi'); ?>" class="btn btn-primary btn-lg">
+                <i class="fas fa-search"></i> Mulai Cari Rekomendasi
+            </a>
+            <a href="#keunggulan" class="btn btn-secondary btn-lg">
+                <i class="fas fa-circle-info"></i> Pelajari Cara Kerja
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats Strip (Admin-Dashboard Style) -->
+<section class="home-section">
     <div class="container">
-        <div class="hero-content text-center">
-            <div class="hero-small-badge">
-                <i class="fas fa-check-circle"></i>
-                <span><?php echo $hero_small ?? 'Metode Simple Additive Weighting'; ?></span>
+        <div class="stats-strip">
+            <div class="stat-mini-card">
+                <div class="stat-mini-icon">
+                    <i class="fas fa-mobile-screen-button"></i>
+                </div>
+                <div class="stat-mini-info">
+                    <div class="stat-mini-label">Data Smartphone</div>
+                    <div class="stat-mini-value">20+ Model</div>
+                </div>
             </div>
-            <h1 class="hero-title"><?php echo $hero_title ?? 'Temukan Smartphone Terbaik Untukmu.'; ?></h1>
-            <div class="hero-slogan"><?php echo $hero_slogan ?? 'Smart Choice. Better Experience.'; ?></div>
-            <p class="hero-desc"><?php echo $hero_desc ?? 'Bingung memilih handphone yang sesuai kebutuhan dan budget? Temukan rekomendasi smartphone terbaik berdasarkan kebutuhan gaming, fotografi, maupun penggunaan harian secara akurat dan transparan.'; ?></p>
-            <div class="hero-actions mt-4">
-                <a href="<?php echo url('rekomendasi'); ?>" class="btn btn-primary btn-lg">
-                    <i class="fas fa-search"></i> Mulai Cari Rekomendasi
-                </a>
+            <div class="stat-mini-card">
+                <div class="stat-mini-icon">
+                    <i class="fas fa-sliders"></i>
+                </div>
+                <div class="stat-mini-info">
+                    <div class="stat-mini-label">Kriteria Penilaian</div>
+                    <div class="stat-mini-value">5 Kriteria SAW</div>
+                </div>
+            </div>
+            <div class="stat-mini-card">
+                <div class="stat-mini-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="stat-mini-info">
+                    <div class="stat-mini-label">Profil Penggunaan</div>
+                    <div class="stat-mini-value">3 Mode Pilihan</div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Features Section -->
-<section class="features mt-4">
+<!-- Features Section (Horizontal Icon-Chip Cards) -->
+<section class="home-section" id="keunggulan">
     <div class="container">
         <div class="grid-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <i class="fas fa-bolt fa-2x mb-3"></i>
-                    <h3>Cepat & Akurat</h3>
-                    <p class="text-secondary">Hasil perhitungan muncul dalam sekejap dengan akurasi metode SAW.</p>
+            <div class="feature-card-h">
+                <div class="feature-icon-box">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="feature-text">
+                    <h3>Cepat &amp; Akurat</h3>
+                    <p>Hasil perankingan muncul dalam sekejap dengan perhitungan normalisasi metode SAW yang objektif.</p>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-body text-center">
-                    <i class="fas fa-user-cog fa-2x mb-3"></i>
+            <div class="feature-card-h">
+                <div class="feature-icon-box">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="feature-text">
                     <h3>Sesuai Kebutuhan</h3>
-                    <p class="text-secondary">Pilih profil kebutuhan Anda: Gaming, Fotografi, atau Penggunaan Harian.</p>
+                    <p>Pilih profil penggunaanmu—Gaming, Fotografi, atau Harian—lengkap dengan batas anggaran.</p>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-body text-center">
-                    <i class="fas fa-mobile-alt fa-2x mb-3"></i>
-                    <h3>Data Terupdate</h3>
-                    <p class="text-secondary">Membandingkan berbagai handphone terbaru di pasaran dengan spesifikasi lengkap.</p>
+            <div class="feature-card-h">
+                <div class="feature-icon-box">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="feature-text">
+                    <h3>Transparan</h3>
+                    <p>Setiap rekomendasi disertai skor akhir serta rincian matriks perhitungan SAW yang bisa dicek.</p>
                 </div>
             </div>
         </div>

@@ -6,7 +6,16 @@ $adminCssVer = @filemtime(__DIR__ . '/../../public/css/admin.css') ?: time();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - SPK Handphone</title>
+        <script>
+    (function () {
+        try {
+            if (localStorage.getItem('phonefit_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    })();
+    </script>
+    <title>Login - PhoneFit Admin</title>
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +24,9 @@ $adminCssVer = @filemtime(__DIR__ . '/../../public/css/admin.css') ?: time();
     <link rel="stylesheet" href="<?= asset('css/admin.css') ?>?v=<?= $adminCssVer ?>">
 </head>
 <body class="login-page">
+    <button type="button" class="theme-toggle login-theme-toggle" aria-label="Aktifkan Mode Gelap" title="Mode Gelap">
+        <i class="fas fa-moon"></i>
+    </button>
     <div class="login-wrapper">
         <div class="login-card">
             <div class="login-header">
@@ -88,7 +100,7 @@ $adminCssVer = @filemtime(__DIR__ . '/../../public/css/admin.css') ?: time();
             </div>
 
             <div class="login-foot">
-                SPK Handphone &copy; <?= date('Y') ?> &bull; Simple Additive Weighting
+                PhoneFit &copy; <?= date('Y') ?> &bull; Simple Additive Weighting
             </div>
         </div>
     </div>
@@ -130,5 +142,6 @@ $adminCssVer = @filemtime(__DIR__ . '/../../public/css/admin.css') ?: time();
         });
     })();
     </script>
+    <script src="<?= asset('js/theme.js') ?>?v=<?= @filemtime(__DIR__ . '/../../public/js/theme.js') ?: time() ?>"></script>
 </body>
 </html>

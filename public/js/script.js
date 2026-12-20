@@ -1,10 +1,10 @@
 /**
- * Main JavaScript - SPK Handphone
+ * Main JavaScript - PhoneFit
  * Menangani interaktivitas dasar UI
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('SPK Handphone JS Loaded');
+    console.log('PhoneFit JS Loaded');
 
     // Handle Flash Message Close
     const closeButtons = document.querySelectorAll('.flash-close');

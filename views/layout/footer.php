@@ -5,7 +5,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3><i class="fas fa-mobile-alt"></i> SPK Handphone</h3>
+                    <h3><i class="fas fa-mobile-alt"></i> PhoneFit</h3>
                     <p>Sistem Pendukung Keputusan Pemilihan Handphone menggunakan metode SAW yang akurat dan transparan.</p>
                 </div>
                 <div class="footer-section">
@@ -20,7 +20,7 @@
                     <h3><i class="fas fa-info-circle"></i> Info</h3>
                     <ul>
                         <li>Tugas Akhir Teamwork Building</li>
-                        <li>&copy; <?php echo date('Y'); ?> SPK Handphone</li>
+                        <li>&copy; <?php echo date('Y'); ?> PhoneFit</li>
                     </ul>
                 </div>
             </div>
@@ -30,7 +30,8 @@
         </div>
     </footer>
     
-    <!-- Main JavaScript -->
+    <!-- Theme & Main JavaScript -->
+    <script src="<?php echo asset('js/theme.js'); ?>?v=<?php echo @filemtime(__DIR__ . '/../../public/js/theme.js') ?: time(); ?>"></script>
     <script src="<?php echo asset('js/script.js'); ?>"></script>
 </body>
 </html>

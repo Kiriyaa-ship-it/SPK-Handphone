@@ -21,7 +21,16 @@ function buildHandphonePageUrl($targetPage, $search) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Handphone - Admin SPK</title>
+        <script>
+    (function () {
+        try {
+            if (localStorage.getItem('phonefit_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    })();
+    </script>
+    <title>Data Handphone - PhoneFit Admin</title>
     <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +45,7 @@ function buildHandphonePageUrl($targetPage, $search) {
         <div class="page-header">
             <div>
                 <h1>Data Handphone</h1>
-                <p>Kelola data smartphone untuk perhitungan SPK SAW</p>
+                <p>Kelola data smartphone untuk rekomendasi PhoneFit</p>
             </div>
             <a href="<?= url('admin/handphones/create') ?>" class="btn btn-primary">
                 <i class="fas fa-plus"></i> Tambah Handphone
@@ -161,5 +170,6 @@ function buildHandphonePageUrl($targetPage, $search) {
             <?php endif; ?>
         </div>
     </div>
+    <script src="<?= asset('js/theme.js') ?>?v=<?= @filemtime(__DIR__ . '/../../../public/js/theme.js') ?: time() ?>"></script>
 </body>
 </html>

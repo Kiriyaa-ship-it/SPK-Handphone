@@ -8,7 +8,7 @@ $isHandphones = strpos($currentRoute, '/admin/handphones') !== false;
         <div class="nav-brand">
             <a href="<?= url('admin/dashboard') ?>">
                 <span class="nav-brand-icon"><i class="fas fa-mobile-screen-button"></i></span>
-                <span>SPK Admin</span>
+                <span>PhoneFit Admin</span>
             </a>
         </div>
 
@@ -27,6 +27,11 @@ $isHandphones = strpos($currentRoute, '/admin/handphones') !== false;
                 <a href="<?= url() ?>" target="_blank" rel="noopener">
                     <i class="fas fa-arrow-up-right-from-square"></i> Lihat Website
                 </a>
+            </li>
+            <li>
+                <button type="button" class="theme-toggle" aria-label="Aktifkan Mode Gelap" title="Mode Gelap">
+                    <i class="fas fa-moon"></i>
+                </button>
             </li>
             <li>
                 <form method="POST" action="<?= url('admin/logout') ?>" class="logout-form">

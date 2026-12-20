@@ -1,6 +1,6 @@
 /**
- * Main Stylesheet - SPK Handphone
- * Theme: Clean Tech Minimalist Light Mode
+ * Main Stylesheet - PhoneFit
+ * Theme: Clean Tech Minimalist (Light & Dark Mode)
  */
 
 * {
@@ -46,8 +46,16 @@ body {
     font-size: 15px;
     line-height: 1.6;
     color: var(--text-main);
-    background: var(--bg-primary);
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(rgba(247, 248, 250, 0.10), rgba(247, 248, 250, 0.10)),
+        url('../images/bg-subtle.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     min-height: 100vh;
+    transition: background-color 200ms ease, color 200ms ease;
     display: flex;
     flex-direction: column;
     font-variant-numeric: tabular-nums;
@@ -70,7 +78,7 @@ a:hover {
 
 /* UTILS */
 .container {
-    max-width: 1200px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 var(--spacing-md);
     width: 100%;
@@ -149,7 +157,9 @@ a:hover {
 
 /* CARDS */
 .card {
-    background: var(--bg-surface);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-color);
@@ -329,13 +339,22 @@ a:hover {
 
 /* HERO SECTION */
 .hero {
-    padding: var(--spacing-xl) 0;
+    max-width: 820px;
+    width: calc(100% - 2rem);
+    padding: 2.75rem 2rem;
     text-align: center;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--spacing-lg);
-    box-shadow: var(--shadow-sm);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 231, 235, 0.85);
+    border-radius: 16px;
+    margin: 0.75rem auto var(--spacing-lg) auto;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+}
+
+.hero .container {
+    max-width: 100%;
+    padding: 0;
 }
 
 .hero-small-badge {
@@ -735,4 +754,494 @@ a:hover {
     border-top: 1px solid var(--border-color);
     font-size: 0.85rem;
     color: var(--text-muted);
+}
+
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    background: var(--primary-tint);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* DARK MODE TOKENS & OVERRIDES */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-primary: #0B1120;
+    --bg-surface: #111827;
+    --bg-hover: #1E293B;
+    --primary: #3B82F6;
+    --primary-hover: #60A5FA;
+    --primary-tint: rgba(59, 130, 246, 0.14);
+    --success: #10B981;
+    --success-bg: rgba(16, 185, 129, 0.12);
+    --danger: #F87171;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --warning: #FBBF24;
+    --warning-bg: rgba(245, 158, 11, 0.12);
+    --text-main: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    --border-color: #1F2937;
+    --input-border: #374151;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 6px 14px -2px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] body {
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(rgba(11, 17, 32, 0.16), rgba(11, 17, 32, 0.16)),
+        url('../images/bg-subtle-dark.jpg');
+}
+
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .footer {
+    background: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .hero,
+[data-theme="dark"] .hp-card,
+[data-theme="dark"] .saw-details {
+    background: rgba(17, 24, 39, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(55, 65, 81, 0.75);
+}
+
+[data-theme="dark"] .card-header {
+    background: transparent;
+}
+
+[data-theme="dark"] .form-control:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+[data-theme="dark"] .profile-card input:checked ~ .profile-card-content {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+[data-theme="dark"] .flash-success .container {
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+}
+
+[data-theme="dark"] .flash-error .container {
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #FCA5A5;
+}
+
+[data-theme="dark"] .flash-warning .container {
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FCD34D;
+}
+
+[data-theme="dark"] .hp-image {
+    background: #1F2937;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .table th {
+    background: rgba(31, 41, 55, 0.7);
+}
+
+
+/* =========================================================
+   HOME & REKOMENDASI REVAMP (Admin-Dashboard Visual Grammar)
+   ========================================================= */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.home-section {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Quick Stats Strip */
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-mini-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.stat-mini-card:hover {
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-mini-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.stat-mini-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.stat-mini-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+
+/* Horizontal Icon-Chip Feature Cards */
+.feature-card-h {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.feature-card-h:hover {
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.feature-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.feature-text h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.feature-text p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Cari Rekomendasi Card Revamp */
+.rec-card {
+    max-width: 880px;
+    margin: 0.5rem auto var(--spacing-lg) auto;
+}
+
+.rec-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 28px;
+}
+
+.rec-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.rec-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 2px 0;
+    letter-spacing: -0.01em;
+}
+
+.rec-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.rec-body {
+    padding: 24px 28px 28px 28px;
+}
+
+.form-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.form-label-row .form-label {
+    margin-bottom: 0;
+}
+
+.budget-preview {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-preview.has-value {
+    color: var(--primary);
+}
+
+.budget-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.budget-chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-family);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.budget-chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+}
+
+.budget-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Profile Cards (Left-Aligned Admin-Dashboard Style) */
+.rec-card .profile-options {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.rec-card .profile-card-content {
+    text-align: left;
+    padding: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    border: 1.5px solid var(--border-color);
+}
+
+.rec-card .profile-card-content:hover {
+    border-color: rgba(37, 99, 235, 0.45);
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 26px;
+}
+
+.rec-card .profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    margin: 0;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.rec-card .profile-card-content h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rec-card .profile-card-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.profile-check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-surface);
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.rec-card .profile-card input:checked ~ .profile-card-content {
+    border: 1.5px solid var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.rec-card .profile-card input:checked ~ .profile-card-content .profile-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.rec-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+/* Dark Mode Overrides for Revamped Home & Cari Rekomendasi */
+[data-theme="dark"] .stat-mini-card,
+[data-theme="dark"] .feature-card-h {
+    background: rgba(17, 24, 39, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(55, 65, 81, 0.75);
+}
+
+[data-theme="dark"] .stat-mini-card:hover,
+[data-theme="dark"] .feature-card-h:hover {
+    border-color: rgba(59, 130, 246, 0.50);
+}
+
+[data-theme="dark"] .budget-chip {
+    background: #161F30;
+    border-color: #374151;
+    color: #D1D5DB;
+}
+
+[data-theme="dark"] .budget-chip:hover {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: #3B82F6;
+    color: #93C5FD;
+}
+
+[data-theme="dark"] .budget-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .rec-card .profile-card-content {
+    background: #161F30;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .rec-card .profile-card input:checked ~ .profile-card-content {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+[data-theme="dark"] .profile-check {
+    background: #111827;
+    border-color: #4B5563;
+}
+
+[data-theme="dark"] .rec-card .profile-card input:checked ~ .profile-card-content .profile-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .rec-actions {
+    border-top-color: #1F2937;
+}
+
+@media (max-width: 820px) {
+    .stats-strip,
+    .rec-card .profile-options {
+        grid-template-columns: 1fr;
+    }
+    .rec-header,
+    .rec-body {
+        padding: 20px;
+    }
 }

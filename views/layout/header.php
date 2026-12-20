@@ -4,8 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title><?php echo isset($title) ? $title . ' - ' : ''; ?>SPK Rekomendasi Handphone</title>
+    <title><?php echo isset($title) ? $title . ' - ' : ''; ?>PhoneFit</title>
     
+        <script>
+    (function () {
+        try {
+            if (localStorage.getItem('phonefit_theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    })();
+    </script>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="<?php echo asset('images/favicon.svg'); ?>">
     
@@ -25,7 +34,7 @@
             <div class="navbar-brand">
                 <a href="<?php echo url(); ?>">
                     <i class="fas fa-mobile-alt"></i>
-                    SPK Handphone
+                    PhoneFit
                 </a>
             </div>
             <div class="navbar-menu">
@@ -38,6 +47,9 @@
                 <a href="<?php echo url('admin/login'); ?>" class="nav-link">
                     <i class="fas fa-user-shield"></i> Admin
                 </a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Aktifkan Mode Gelap" title="Mode Gelap">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
         </div>
     </nav>
