@@ -1,6 +1,28 @@
-# CHANGELOG - SPK Handphone
+# CHANGELOG - PhoneFit (SPK Handphone)
 
 Dokumentasi perubahan sistem dari development hingga production-ready.
+
+---
+
+## [1.2.0] - 20 Desember 2026
+
+### Changed & Added
+- **Rebrand ke PhoneFit (`26caec4`):**
+  - Mengubah seluruh nama tampilan publik dari *SPK Handphone* menjadi **PhoneFit** (`views/layout/header.php`, `views/layout/footer.php`, `app/controllers/HomeController.php`, `public/js/script.js`).
+  - Mengubah seluruh nama tampilan panel admin dari *SPK Admin* / *Admin SPK* menjadi **PhoneFit Admin** (`views/admin/partials/navbar.php`, `views/admin/login.php`, `views/admin/dashboard.php`, `views/admin/handphones/*`).
+- **Fitur Mode Gelap (Light / Dark Mode):**
+  - Menambahkan `public/js/theme.js` untuk toggle tema terang/gelap yang tersimpan di `localStorage` (`phonefit_theme`), lengkap dengan inline anti-flash script di `<head>` pada halaman publik dan seluruh halaman admin.
+  - Menambahkan tombol `.theme-toggle` di navbar publik, navbar admin, dan pojok kanan atas halaman login admin.
+- **Background Samar & Glassmorphism:**
+  - Menambahkan aset background halus bernuansa gelombang kaca & siluet lensa smartphone (`public/images/bg-subtle.jpg` untuk mode terang dan `public/images/bg-subtle-dark.jpg` untuk mode gelap).
+  - Menerapkan `background-attachment: fixed` dan efek `backdrop-filter: blur(...)` pada kartu utama di `public/css/style.css` dan `public/css/admin.css`.
+- **Revamp Halaman Home & Cari Rekomendasi (Gaya Admin Dashboard):**
+  - `views/home.php`: mempersempit kartu `.hero` menjadi glass card terpusat (`max-width: 820px`), menambahkan strip 3 metrik (`20+ Model`, `5 Kriteria SAW`, `3 Mode Pilihan`), dan mengubah kartu fitur menjadi kartu horizontal ber-ikon biru lembut.
+  - `views/recommendation/index.php`: menambahkan preview format Rupiah otomatis, chip pilih cepat anggaran (`Rp 2 Jt`–`Rp 10 Jt`), serta merombak 3 kartu profil menjadi tata letak rata kiri dengan indikator centang aktif.
+
+### Fixed
+- **Tabel Mode Gelap Admin (`public/css/admin.css`):** memperbaiki warna gelap pada `thead th`, `tbody tr:hover`, `.table-container`, `.badge-brand`, `.action-card:hover`, `.dropzone`, `.hp-thumb`, dan tombol outline.
+- **Background Halaman Login Mode Terang (`public/css/admin.css`):** menghapus shorthand `background: var(--bg)` pada `.login-page` agar `bg-subtle.jpg` tampil penuh di mode terang.
 
 ---
 
