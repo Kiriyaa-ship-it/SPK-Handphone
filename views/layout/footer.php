@@ -6,10 +6,10 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3><i class="fas fa-mobile-alt"></i> SPK Handphone</h3>
-                    <p>Sistem Pendukung Keputusan Pemilihan Handphone menggunakan metode Simple Additive Weighting (SAW)</p>
+                    <p>Sistem Pendukung Keputusan Pemilihan Handphone menggunakan metode SAW yang akurat dan transparan.</p>
                 </div>
                 <div class="footer-section">
-                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <h3><i class="fas fa-link"></i> Menu</h3>
                     <ul>
                         <li><a href="<?php echo url(); ?>">Home</a></li>
                         <li><a href="<?php echo url('rekomendasi'); ?>">Cari Rekomendasi</a></li>
@@ -17,15 +17,15 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h3><i class="fas fa-info-circle"></i> Informasi</h3>
+                    <h3><i class="fas fa-info-circle"></i> Info</h3>
                     <ul>
-                        <li><i class="fas fa-graduation-cap"></i> Tugas Akhir Teamwork Building</li>
-                        <li><i class="fas fa-calendar"></i> 2026</li>
+                        <li>Tugas Akhir Teamwork Building</li>
+                        <li>&copy; <?php echo date('Y'); ?> SPK Handphone</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> SPK Handphone. All rights reserved.</p>
+                <p>Designed with <i class="fas fa-heart text-danger"></i> for better decision making.</p>
             </div>
         </div>
     </footer>

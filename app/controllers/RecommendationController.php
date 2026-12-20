@@ -80,6 +80,7 @@ class RecommendationController extends BaseController {
             'title' => 'Hasil Rekomendasi',
             'metadata' => $result['metadata'],
             'results' => $topResults,
+            'all_results' => $result['data'],
             'budget' => $budget,
             'profile_id' => $profileId
         ];

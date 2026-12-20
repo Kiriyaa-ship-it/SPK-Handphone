@@ -9,8 +9,11 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="<?php echo asset('images/favicon.svg'); ?>">
     
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="<?php echo asset('css/style.css'); ?>">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS with Cache Busting -->
+    <link rel="stylesheet" href="<?php echo asset('css/style.css'); ?>?v=<?php echo filemtime(__DIR__ . '/../../public/css/style.css'); ?>">
     
     <!-- Font Awesome (CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
