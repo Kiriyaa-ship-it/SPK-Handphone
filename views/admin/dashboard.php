@@ -2,57 +2,38 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - SPK Handphone</title>
-    <link rel="icon" type="image/svg+xml" href="<?= asset('images/favicon.svg') ?>">
-    <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
+    <title>Dashboard Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?php echo asset('css/admin.css'); ?>?v=<?= filemtime(__DIR__ . '/../../public/css/admin.css'); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <?php require_once __DIR__ . '/partials/navbar.php'; ?>
-    
-    <div class="container">
-        <div class="page-header">
-            <h1>Dashboard Admin</h1>
-            <p>Selamat datang, <?= htmlspecialchars(getAuthUser()['nama_lengkap'] ?? 'Admin', ENT_QUOTES, 'UTF-8') ?></p>
-        </div>
-        
-        <?php
-        $flash = getFlash();
-        if ($flash):
-        ?>
-        <div class="alert alert-<?= htmlspecialchars($flash['type'], ENT_QUOTES, 'UTF-8') ?>">
-            <?php if (is_array($flash['message'])): ?>
-                <?= implode('<br>', array_map(fn($msg) => htmlspecialchars($msg, ENT_QUOTES, 'UTF-8'), $flash['message'])) ?>
-            <?php else: ?>
-                <?= htmlspecialchars($flash['message'], ENT_QUOTES, 'UTF-8') ?>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
-        
+    <?php include 'partials/navbar.php'; ?>
+    <div class="admin-content">
         <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon">📱</div>
-                <div class="stat-content">
-                    <div class="stat-value"><?= $totalHandphones ?></div>
-                    <div class="stat-label">Total Handphone</div>
-                </div>
-            </div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-mobile-alt"></i></div><div class="stat-info"><h3>Total HP</h3><div class="stat-value"><?= $stats['totalHandphones'] ?></div></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-list"></i></div><div class="stat-info"><h3>Kriteria</h3><div class="stat-value"><?= $stats['totalCriterias'] ?></div></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-tag"></i></div><div class="stat-info"><h3>Profil</h3><div class="stat-value"><?= $stats['totalProfiles'] ?></div></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-image"></i></div><div class="stat-info"><h3>Foto Terpasang</h3><div class="stat-value"><?= $stats['totalWithImages'] ?> / <?= $stats['totalHandphones'] ?></div></div></div>
         </div>
-        
-        <div class="quick-actions">
-            <h2>Menu Cepat</h2>
-            <div class="action-grid">
-                <a href="<?= url('admin/handphones') ?>" class="action-card">
-                    <div class="action-icon">📋</div>
-                    <div class="action-title">Kelola Handphone</div>
-                    <div class="action-desc">Tambah, edit, hapus data handphone</div>
-                </a>
-                
-                <a href="<?= url() ?>" class="action-card" target="_blank">
-                    <div class="action-icon">🌐</div>
-                    <div class="action-title">Lihat Website</div>
-                    <div class="action-desc">Buka halaman publik</div>
-                </a>
+
+        <div class="card">
+            <div class="card-header"><h3 class="card-title">Handphone Terbaru</h3></div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Foto</th><th>Nama</th><th>Merk</th><th>Harga</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        <?php foreach($latest as $hp): ?>
+                        <tr>
+                            <td><img src="<?= !empty($hp['gambar']) ? asset('images/handphones/'.$hp['gambar']) : asset('images/placeholder.svg') ?>" class="hp-thumb"></td>
+                            <td><?= htmlspecialchars($hp['nama']) ?></td>
+                            <td><span class="badge badge-primary"><?= htmlspecialchars($hp['merk']) ?></span></td>
+                            <td><?= formatRupiah($hp['harga']) ?></td>
+                            <td><a href="<?= url('admin/handphones/edit?id='.$hp['id']) ?>" class="btn btn-secondary btn-sm">Edit</a></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
