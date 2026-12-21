@@ -26,7 +26,7 @@ class RecommendationController extends BaseController {
      * Tampilkan form rekomendasi
      */
     public function index() {
-        $profiles = $this->profileModel->getAll();
+        $profiles = $this->profileModel->getAllWithWeights();
         
         $data = [
             'title' => 'Cari Rekomendasi',

@@ -1245,3 +1245,642 @@ a:hover {
         padding: 20px;
     }
 }
+
+
+/* =========================================================
+   CARI REKOMENDASI: SPLIT 2-COLUMN CONFIGURATOR (PhoneFit)
+   ========================================================= */
+
+.rec-page-header {
+    margin: 0.25rem 0 1.5rem 0;
+}
+
+.rec-page-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.25rem;
+}
+
+.rec-page-header p {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.rec-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-bottom: var(--spacing-lg);
+}
+
+.rec-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rec-right-col {
+    position: sticky;
+    top: 90px;
+}
+
+.rec-panel-card,
+.rec-summary-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.rec-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.rec-panel-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.rec-panel-head h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* Budget Input with Rp Prefix */
+.budget-input-group {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.budget-input-group:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.budget-input-group.has-error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.budget-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    background: #F9FAFB;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.budget-input-field {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-family: var(--font-family);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+}
+
+.budget-input-field::placeholder {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.budget-help {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin: 8px 0 12px 0;
+}
+
+.budget-error {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--danger);
+    margin: 8px 0 0 0;
+}
+
+/* Profile Tile Grid (3 equal tiles) */
+.profile-grid-split {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.profile-tile {
+    display: block;
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-tile input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.profile-tile-inner {
+    position: relative;
+    height: 100%;
+    padding: 20px 14px 18px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.profile-tile-inner:hover {
+    border-color: rgba(37, 99, 235, 0.45);
+    transform: translateY(-1px);
+}
+
+.profile-tile-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-surface);
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62rem;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.profile-tile-icon {
+    font-size: 1.45rem;
+    color: var(--text-secondary);
+    transition: color var(--transition);
+}
+
+.profile-tile-inner h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.profile-tile input:checked ~ .profile-tile-inner {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.profile-tile input:checked ~ .profile-tile-inner .profile-tile-icon {
+    color: var(--primary);
+}
+
+.profile-tile input:checked ~ .profile-tile-inner .profile-tile-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.profile-selected-desc {
+    margin: 14px 0 0 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #F9FAFB;
+    border: 1px solid var(--border-color);
+}
+
+/* Right Summary Card */
+.summary-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+}
+
+.summary-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.summary-meta-label {
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.summary-meta-label i {
+    color: var(--primary);
+    width: 14px;
+    text-align: center;
+}
+
+.summary-meta-value {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.summary-meta-value.is-set {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.summary-weights-box {
+    margin-bottom: 20px;
+}
+
+.summary-weights-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.summary-weights-title i {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.weights-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.weights-empty {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    padding: 12px;
+    border-radius: 8px;
+    background: #F9FAFB;
+    border: 1px dashed var(--border-color);
+    text-align: center;
+}
+
+.weight-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.weight-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.weight-bar-num {
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.weight-bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.weight-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 260ms ease;
+}
+
+.summary-submit-btn {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+}
+
+.summary-cancel-link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.summary-cancel-link:hover {
+    color: var(--text-main);
+}
+
+/* Dark Mode Overrides for Split Configurator */
+[data-theme="dark"] .rec-panel-card,
+[data-theme="dark"] .rec-summary-card {
+    background: rgba(17, 24, 39, 0.86);
+    border-color: rgba(55, 65, 81, 0.78);
+}
+
+[data-theme="dark"] .budget-input-group {
+    background: #161F30;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .budget-prefix {
+    background: #111827;
+    border-right-color: #374151;
+    color: #9CA3AF;
+}
+
+[data-theme="dark"] .budget-input-field {
+    color: #F3F4F6;
+}
+
+[data-theme="dark"] .profile-tile-inner {
+    background: #161F30;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .profile-tile-inner:hover {
+    border-color: rgba(59, 130, 246, 0.55);
+}
+
+[data-theme="dark"] .profile-tile-check {
+    background: #111827;
+    border-color: #4B5563;
+}
+
+[data-theme="dark"] .profile-tile input:checked ~ .profile-tile-inner {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+[data-theme="dark"] .profile-tile input:checked ~ .profile-tile-inner .profile-tile-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-selected-desc,
+[data-theme="dark"] .weights-empty {
+    background: #131C2D;
+    border-color: #1F2937;
+}
+
+[data-theme="dark"] .weight-bar-track {
+    background: #1F2937;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .rec-split-layout {
+        grid-template-columns: 1fr;
+    }
+    .rec-right-col {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .profile-grid-split {
+        grid-template-columns: 1fr;
+    }
+    .profile-tile-inner {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 14px 40px 14px 16px;
+        text-align: left;
+    }
+    .profile-tile-icon {
+        font-size: 1.2rem;
+    }
+    .rec-panel-card,
+    .rec-summary-card {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   MODAL: CARA KERJA PHONEFIT (Light & Dark Mode)
+   ========================================================= */
+
+.pf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.pf-modal-backdrop[hidden] {
+    display: none;
+}
+
+.pf-modal-backdrop.is-open {
+    opacity: 1;
+}
+
+.pf-modal-card {
+    width: 100%;
+    max-width: 540px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+    transform: translateY(10px) scale(0.98);
+    transition: transform 180ms ease;
+}
+
+.pf-modal-backdrop.is-open .pf-modal-card {
+    transform: translateY(0) scale(1);
+}
+
+.pf-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pf-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pf-modal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.pf-modal-header h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 2px 0;
+}
+
+.pf-modal-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.pf-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background var(--transition), color var(--transition);
+    flex-shrink: 0;
+}
+
+.pf-modal-close:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+}
+
+.pf-modal-body {
+    padding: 20px 22px;
+}
+
+.pf-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pf-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.pf-step-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary-tint);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.pf-step-content h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 3px 0;
+}
+
+.pf-step-content p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.pf-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 22px;
+    background: #F9FAFB;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+[data-theme="dark"] .pf-modal-backdrop {
+    background: rgba(2, 6, 23, 0.70);
+}
+
+[data-theme="dark"] .pf-modal-card {
+    background: #111827;
+    border-color: #1F2937;
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] .pf-modal-footer {
+    background: #0F172A;
+    border-top-color: #1F2937;
+}
