@@ -4,6 +4,27 @@ Dokumentasi perubahan sistem dari development hingga production-ready.
 
 ---
 
+## [1.3.0] - 21 Desember 2026
+
+### Changed & Added
+- **Revamp Halaman Cari Rekomendasi — Split 2 Kolom (`6922cf0`):**
+  - `views/recommendation/index.php` & `public/css/style.css`: memisahkan form menjadi kartu **`Anggaran Maksimal`** dan **`Profil Kebutuhan`** (tanpa penomoran) di kolom kiri, serta sidebar sticky **`Ringkasan Pilihan`** di kolom kanan.
+  - Menambahkan auto-format titik ribuan secara *live* (`5000000` → `5.000.000`) pada input anggaran dengan `<input type="hidden">` terpisah agar payload angka bersih tetap aman ke backend PHP.
+  - `app/controllers/RecommendationController.php`: mengganti `getAll()` menjadi `getAllWithWeights()` agar bar **Estimasi Bobot SAW** di sidebar membaca bobot nyata dari database MySQL.
+- **Modal Cara Kerja & Statistik Home Dinamis (`6922cf0`):**
+  - `views/home.php` & `public/css/style.css`: mengubah tombol *Pelajari Cara Kerja* menjadi popup modal 3 langkah metode SAW (mendukung tombol tutup, `Esc`, klik di luar modal, mode terang & gelap).
+  - `app/controllers/HomeController.php`: membaca jumlah smartphone, kriteria, dan profil secara langsung dari database (`Handphone::countAll()`, `Criteria::getAll()`, `Profile::getAll()`).
+- **Penambahan Data Smartphone & File Seed SQL:**
+  - `database/seeds/004_add_4_phones.sql`: backup 4 smartphone yang ditambahkan manual melalui Admin (`Samsung Galaxy A56 5G`, `POCO X7 Pro 5G`, `Xiaomi Redmi Note 14 Pro 5G`, `iQOO Z9 5G`) beserta 5 file foto upload di `public/images/handphones/`.
+  - `database/seeds/005_add_budget_phones.sql`: 20 smartphone kelas Rp 1–3 jutaan (harga Indonesia Desember 2026) dengan `WHERE NOT EXISTS` agar aman di-import ulang.
+  - `database/seeds/006_add_midrange_phones.sql`: 20 smartphone kelas Rp 3–5,4 jutaan (harga Indonesia Desember 2026) dengan `WHERE NOT EXISTS` agar aman di-import ulang.
+  - Total katalog data seed kini mencakup **64 smartphone** (20 awal + 4 manual + 20 budget + 20 mid-range).
+
+### Updated
+- `README.md`: memperbarui nama brand ke **PhoneFit**, mendokumentasikan fitur mode gelap, background kaca halus, daftar file seed `004`–`006`, serta struktur folder terbaru.
+
+---
+
 ## [1.2.0] - 20 Desember 2026
 
 ### Changed & Added
